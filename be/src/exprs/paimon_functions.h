@@ -37,8 +37,17 @@ using CreatePaimonBucketCalculator = StatusOr<std::unique_ptr<PaimonBucketCalcul
                                                                                            const TypeDescriptor&,
                                                                                            MemTracker*);
 
+// Keep C linkage: libstarrocks_paimon.so is resolved with dlsym() by this unmangled name. The C++ return type
+// is safe because the BE and the shim are built together by the same compiler.
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wreturn-type-c-linkage"
+#endif
 extern "C" StatusOr<std::unique_ptr<PaimonBucketCalculator>> starrocks_paimon_bucket_calculator_v1(
         const std::string&, const TypeDescriptor&, MemTracker*);
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 class PaimonFunctions {
 public:

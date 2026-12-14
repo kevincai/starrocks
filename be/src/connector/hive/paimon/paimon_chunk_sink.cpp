@@ -793,6 +793,10 @@ private:
 };
 } // namespace
 
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wreturn-type-c-linkage"
+#endif
 extern "C" StatusOr<std::unique_ptr<PaimonBucketCalculator>> starrocks_paimon_bucket_calculator_v1(
         const std::string& config, const TypeDescriptor& keys, MemTracker* tracker) {
     try {
@@ -805,6 +809,9 @@ extern "C" StatusOr<std::unique_ptr<PaimonBucketCalculator>> starrocks_paimon_bu
         return Status::InvalidArgument("Paimon bucket initialization failed");
     }
 }
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 namespace connector {
 
